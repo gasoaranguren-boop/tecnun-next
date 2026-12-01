@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXT · TECNUN Alumni</title>
+<meta name="description" content="NEXT es un espacio para alumni TECNUN que se preparan juntos para liderar lo que viene.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#05070d;
+    --panel:#0e1526;
+    --line:rgba(255,255,255,.10);
+    --line-2:rgba(255,255,255,.18);
+    --text:#f4f6fb;
+    --dim:rgba(244,246,251,.62);
+    --dimmer:rgba(244,246,251,.40);
+    --light:#f3f4f7;
+    --ink:#0a0d14;
+    --ink-dim:#5a6172;
+    --blue:#2f6bff;
+    --cyan:#35d6ff;
+    --grad:linear-gradient(100deg,#2f6bff 0%,#35d6ff 100%);
+    --sans:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+    --max:1280px;
+    --gutter:clamp(16px,5vw,56px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+  .tag{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:10px}
+  .tag::before{content:"";width:8px;height:8px;background:var(--grad);border-radius:50%;box-shadow:0 0 14px var(--cyan)}
+  .light .tag{color:var(--blue)}
+  .light .tag::before{box-shadow:none}
+  h1,h2,h3{font-weight:800;letter-spacing:-.035em;line-height:.98}
+  h2{font-size:clamp(40px,6.4vw,92px)}
+  h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em;line-height:1.05}
+  .kn{margin-right:.07em}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .light{background:var(--light);color:var(--ink)}
+  section{padding:clamp(96px,13vw,180px) 0;position:relative}
+
+  /* NAV */
+  header.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .logo{display:flex;align-items:baseline;gap:12px}
+  .logo b{font-weight:900;font-size:30px;letter-spacing:-.05em}
+  .logo b i{font-style:normal;color:var(--cyan)}
+  .logo > span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  header.nav.scrolled{background:rgba(5,7,13,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+
+  /* HERO */
+  .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0;overflow:hidden;isolation:isolate}
+  #net{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 600px at 78% 30%, rgba(47,107,255,.30), transparent 60%),
+      radial-gradient(700px 500px at 95% 85%, rgba(53,214,255,.16), transparent 60%),
+      var(--bg);}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;z-index:-1;background:linear-gradient(transparent,var(--bg))}
+  .hero .wrap{width:100%;padding-top:140px;padding-bottom:clamp(40px,7vh,80px)}
+  .hero h1{position:relative;font-size:clamp(104px,24vw,360px);letter-spacing:-.07em;line-height:.8;margin:20px 0 0 -.04em;font-weight:900;
+    filter:drop-shadow(0 0 60px rgba(47,107,255,.35))}
+  .hero h1 i{font-style:normal}
+  /* Barrido de luz: --s recorre la palabra de -1 a 1; cada letra pinta su trozo del mismo reflejo (--w ancho de la palabra, --x posición de la letra; los pone el script) */
+  @property --s{syntax:'<number>';inherits:true;initial-value:-1}
+  .hero h1{--s:-1;animation:sweep 5s cubic-bezier(.45,0,.2,1) .3s infinite}
+  /* Letras fijas (separadas solo para pintar el reflejo) */
+  .hero h1 .l{display:inline-block;color:transparent;padding-right:.12em;margin-right:-.12em;
+    background:
+      linear-gradient(100deg,transparent 32%,rgba(140,230,255,.95) 50%,transparent 68%) calc(var(--s)*var(--w,0px) - var(--x,0px)) 0 / var(--w,0px) 100% no-repeat,
+      linear-gradient(180deg,#fff 30%,rgba(255,255,255,.55));
+    -webkit-background-clip:text;background-clip:text}
+  /* El punto late suave, como un cursor esperando lo que viene */
+  .hero h1 i.l{padding-right:0;margin-right:0;
+    background:
+      linear-gradient(100deg,transparent 32%,rgba(140,230,255,.95) 50%,transparent 68%) calc(var(--s)*var(--w,0px) - var(--x,0px)) 0 / var(--w,0px) 100% no-repeat,
+      var(--grad);
+    -webkit-background-clip:text;background-clip:text;
+    animation:blink 2.4s ease-in-out infinite}
+  /* Copia invisible del NEXT original: solo sirve de referencia para el kerning */
+  .hero h1 .shine{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;white-space:nowrap}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  @keyframes sweep{0%{--s:-1}36%,100%{--s:1}}
+  .hero .claim{font-size:clamp(34px,5.2vw,80px);font-weight:800;letter-spacing:-.045em;line-height:.95;margin-top:clamp(14px,2vw,24px)}
+  .hero .claim .grad{padding-right:.05em}
+  .hero-bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-top:48px;padding-top:32px;border-top:1px solid var(--line-2)}
+  .hero-bottom p{font-size:clamp(18px,1.7vw,22px);color:var(--dim);max-width:34ch;font-weight:400}
+  .hero-bottom p strong{color:var(--text);font-weight:600}
+  .stats{display:flex;gap:clamp(24px,3.5vw,48px);justify-content:flex-end;flex-wrap:nowrap}
+  .stat .v{font-size:clamp(30px,3vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1}
+  .stat .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dimmer);margin-top:8px}
+
+  /* WHY */
+  .why .head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px);align-items:end}
+  .why h2{margin-top:22px}
+  .why .head p{font-size:clamp(18px,1.6vw,21px);color:var(--ink-dim)}
+  .why .head p + p{margin-top:18px}
+  .why .head p strong{color:var(--ink);font-weight:600}
+  .verbs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(56px,8vw,96px)}
+  .verb{background:#fff;border-radius:20px;padding:36px 32px 34px;border:1px solid #e3e5ec;transition:transform .35s,box-shadow .35s}
+  .verb:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(10,20,60,.28)}
+  .verb .n{font-family:var(--mono);font-size:12px;color:var(--ink-dim)}
+  .verb h3{font-size:clamp(40px,4.4vw,64px);margin:56px 0 14px;letter-spacing:-.045em}
+  .verb:nth-child(2) h3{color:var(--blue)}
+  .verb p{color:var(--ink-dim);font-size:16px}
+
+  /* STATEMENT */
+  .statement{overflow:hidden}
+  .statement::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 15% 50%,rgba(47,107,255,.22),transparent 65%);pointer-events:none}
+  .statement blockquote{position:relative;font-size:clamp(38px,6.2vw,96px);font-weight:800;letter-spacing:-.045em;line-height:.98;max-width:16ch}
+  .statement blockquote .dim{color:var(--dimmer)}
+
+  /* LOS 40 */
+  .forty-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,96px);align-items:center}
+  .forty-grid > *{min-width:0}
+  .forty-big{display:flex;align-items:flex-end;gap:14px;margin-top:18px;line-height:.8}
+  .forty-big .grad{font-size:clamp(120px,15vw,220px);font-weight:900;letter-spacing:-.06em;padding-right:.08em;margin-right:-.08em}
+  .forty-big small{font-family:var(--mono);font-size:clamp(13px,1.1vw,16px);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);line-height:1.3;padding-bottom:.6em}
+  .forty h2{font-size:clamp(34px,4.2vw,60px);margin-top:28px}
+  .forty-copy > p{margin-top:24px;color:var(--dim);font-size:clamp(17px,1.5vw,20px);max-width:46ch}
+  .forty-copy > p strong{color:var(--text);font-weight:600}
+  .criteria{list-style:none;margin-top:32px;border-top:1px solid var(--line)}
+  .criteria li{display:grid;grid-template-columns:72px 1fr;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+  .criteria b{font-family:var(--mono);font-weight:500;color:var(--cyan);font-size:15px}
+  .seats-wrap{border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3vw,36px);background:var(--panel);position:relative;overflow:hidden}
+  .seats-wrap::after{content:"";position:absolute;width:420px;height:420px;right:-160px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.35),transparent 70%);pointer-events:none}
+  .seats{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(8px,1vw,12px);position:relative;z-index:1}
+  .seat{aspect-ratio:1;border-radius:12px;border:1px solid var(--line-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--dimmer);cursor:default;position:relative;
+    transition:background .5s,border-color .5s,color .35s,transform .45s cubic-bezier(.2,.9,.3,1.4),box-shadow .45s,filter .45s}
+  .seat svg{width:42%;height:42%;fill:currentColor;transition:transform .45s cubic-bezier(.2,.9,.3,1.6)}
+  .seat span{font-family:var(--mono);font-size:9px;letter-spacing:.05em;transition:opacity .3s}
+  .seat.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 8px 24px -10px rgba(53,214,255,.6)}
+  /* Spotlight que sigue al cursor */
+  .seats-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(53,214,255,.22),transparent 70%)}
+  .seats-wrap:hover::before{opacity:1}
+  /* Onda: los vecinos reaccionan según la distancia */
+  .seat.n2{transform:translateY(-1px) scale(1.03);filter:brightness(1.12)}
+  .seat.n1{transform:translateY(-3px) scale(1.08);filter:brightness(1.3) saturate(1.2);box-shadow:0 10px 28px -10px rgba(53,214,255,.9)}
+  .seat.hot{background:#fff;color:var(--blue);transform:translateY(-6px) scale(1.2);z-index:2;
+    box-shadow:0 0 0 2px var(--cyan),0 0 30px 4px rgba(53,214,255,.75),0 18px 40px -12px rgba(47,107,255,.9)}
+  .seat.hot svg{transform:translateY(-2px) scale(1.18)}
+  .seat.hot span{opacity:1;font-weight:500}
+  .seat.pop{animation:pop .6s cubic-bezier(.2,.9,.3,1.4)}
+  @keyframes pop{0%{transform:scale(1)}40%{transform:scale(.85) rotate(-6deg)}100%{transform:scale(1)}}
+  .seats-foot{display:flex;justify-content:space-between;margin-top:20px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);position:relative;z-index:1}
+
+  /* PILLARS */
+  .pillars-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:64px}
+  .pillars-head h2{max-width:12ch;margin-top:22px}
+  .pillars-head p{max-width:40ch;color:var(--dim);font-size:18px}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pillar{position:relative;border-radius:22px;padding:38px 34px;background:var(--panel);border:1px solid var(--line);overflow:hidden;min-height:440px;display:flex;flex-direction:column;transition:transform .35s}
+  .pillar::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+  .pillar::after{content:"";position:absolute;width:320px;height:320px;right:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.35),transparent 70%);opacity:.5;transition:opacity .35s}
+  .pillar:hover{transform:translateY(-6px)}
+  .pillar:hover::before,.pillar:hover::after{opacity:1}
+  .pillar .n{font-family:var(--mono);font-size:12px;color:var(--cyan);position:relative;z-index:1}
+  .pillar h3{font-size:clamp(34px,3.4vw,48px);letter-spacing:-.045em;margin-top:auto;position:relative;z-index:1}
+  .pillar p{color:var(--dim);margin-top:16px;font-size:16px;position:relative;z-index:1}
+  .pillar .q{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);font-weight:600;color:var(--text);position:relative;z-index:1}
+
+  /* ENCUENTROS */
+  .cal-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:56px}
+  .cal-head h2{margin-top:22px}
+  .cal-head p{max-width:40ch;color:var(--ink-dim);font-size:18px}
+  .cal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .meet{border-radius:22px;padding:34px 32px;min-height:420px;display:flex;flex-direction:column;background:#fff;border:1px solid #e3e5ec;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s}
+  .meet:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(10,20,60,.28)}
+  .meet.first{background:var(--ink);color:var(--text);border-color:var(--ink)}
+  .meet.first::after{content:"";position:absolute;width:420px;height:420px;right:-160px;bottom:-200px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.55),transparent 70%)}
+  .meet .top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-dim)}
+  .meet.first .top{color:var(--dim)}
+  .meet .month{font-size:clamp(48px,5.4vw,80px);font-weight:900;letter-spacing:-.055em;line-height:.9;margin-top:auto;position:relative;z-index:1}
+  .meet .sp{margin-top:26px;padding-top:18px;border-top:1px solid #e3e5ec;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+  .meet.first .sp{border-color:var(--line-2)}
+  .meet .sp .l{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-dim)}
+  .meet.first .sp .l{color:var(--dim)}
+  .pill{font-family:var(--mono);font-size:11px;padding:6px 10px;border-radius:999px;border:1px solid currentColor;opacity:.75}
+  /* Ponente revelado */
+  .speaker{display:flex;align-items:center;gap:16px;margin-top:28px;position:relative;z-index:1}
+  .speaker .ph{width:76px;height:76px;border-radius:50%;flex:none;overflow:hidden;background:var(--grad);display:grid;place-items:center;font-weight:800;font-size:24px;color:#fff;box-shadow:0 0 0 2px var(--bg),0 0 0 4px rgba(53,214,255,.6)}
+  .speaker .ph{background:#f1f1f1}
+  .speaker .ph img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.75);transform-origin:50% 30%}
+  .speaker .nm{font-size:clamp(19px,1.6vw,22px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .speaker .rl{font-size:13px;color:var(--dim);margin-top:4px}
+  /* Ponente bloqueado */
+  .meet.locked{background:repeating-linear-gradient(-45deg,#fff 0 14px,#f4f5f9 14px 28px)}
+  .lock{margin:auto 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:18px;position:relative;z-index:1}
+  .lock svg{width:64px;height:64px;color:var(--ink);opacity:.85}
+  .meet.locked .month{margin-top:18px}
+  .redacted{display:inline-block;height:18px;width:150px;border-radius:4px;background:var(--ink);opacity:.85;vertical-align:middle}
+  .pill.lk{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-color:var(--ink);opacity:1}
+  .pill.lk svg{width:11px;height:11px;fill:currentColor}
+
+
+  /* CLOSING */
+  .closing{overflow:hidden;padding-bottom:0}
+  .closing::before{content:"";position:absolute;left:50%;bottom:-40%;width:1400px;height:900px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(47,107,255,.40),rgba(53,214,255,.08) 60%,transparent);pointer-events:none}
+  .closing .inner{position:relative;max-width:980px}
+  .closing h2{margin-top:22px}
+  .closing p{margin-top:28px;font-size:clamp(18px,1.6vw,21px);color:var(--dim);max-width:52ch}
+  .wordmark{position:relative;font-weight:900;letter-spacing:-.07em;line-height:.78;font-size:clamp(120px,30vw,460px);margin-top:clamp(80px,10vw,140px);text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.08));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;font-family:var(--mono);font-size:12px;color:var(--dimmer);letter-spacing:.04em}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero h1 i.l{animation:none}
+    .hero h1{animation:none}
+    html{scroll-behavior:auto}
+  }
+
+  @media (max-width:980px){
+    .why .head,.hero-bottom,.forty-grid{grid-template-columns:1fr}
+    .stats{justify-content:flex-start}
+    .verbs,.pillars,.cal{grid-template-columns:1fr}
+    .pillar,.meet{min-height:320px}
+  }
+  @media (max-width:560px){
+    .logo > span{display:none}
+    .verb h3{margin-top:36px}
+    .seats{grid-template-columns:repeat(5,1fr)}
+    .seat span{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="NEXT · TECNUN Alumni"><b><span class="kn">N</span>EXT<i>.</i></b><span>TECNUN Alumni</span></a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="tag">Edición 2027</span>
+    <h1 aria-label="NEXT."><span class="l kn" style="--i:0" aria-hidden="true">N</span><span class="l" style="--i:1" aria-hidden="true">E</span><span class="l" style="--i:2" aria-hidden="true">X</span><span class="l" style="--i:3" aria-hidden="true">T</span><i class="l" style="--i:5" aria-hidden="true">.</i><span class="shine" aria-hidden="true"><span class="kn">N</span>EXT<i>.</i></span></h1>
+    <p class="claim">Liderar <span class="grad">la incertidumbre.</span></p>
+    <div class="hero-bottom">
+      <p>Un espacio para los alumni TECNUN llamados a dirigir las organizaciones del futuro <strong>y que han decidido no hacerlo solos.</strong></p>
+      <div class="stats">
+        <div class="stat"><div class="v grad">40</div><div class="k">Alumni under 40</div></div>
+        <div class="stat"><div class="v">1:1</div><div class="k">Elegidos personalmente</div></div>
+        <div class="stat"><div class="v">03</div><div class="k">Encuentros al año</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why light" id="proposito">
+  <div class="wrap">
+    <div class="head">
+      <div class="reveal">
+        <span class="tag">01 — Propósito</span>
+        <h2>Los directivos del futuro se forman hoy.</h2>
+      </div>
+      <div class="reveal d1">
+        <p>Vivimos una transformación profunda. Las empresas necesitan personas capaces de decidir bien en plena incertidumbre, y muchos de vosotros empezáis a asumir responsabilidades con impacto real en vuestras organizaciones y en vuestro entorno.</p>
+        <p>Compartís escuela, una manera de entender la ingeniería y la empresa, y ganas de seguir creciendo. <strong>La iniciativa NEXT nace para convertir eso en una red de confianza</strong> con la que afrontar juntos lo que viene.</p>
+      </div>
+    </div>
+    <div class="verbs">
+      <div class="verb reveal"><span class="n">/01</span><h3>Crecer.</h3><p>Como profesionales y como personas, ampliando la mirada más allá del propio sector.</p></div>
+      <div class="verb reveal d1"><span class="n">/02</span><h3>Conectar.</h3><p>Con otros alumni que están viviendo retos parecidos a los tuyos.</p></div>
+      <div class="verb reveal d2"><span class="n">/03</span><h3>Liderar.</h3><p>Las empresas y la sociedad que vienen, con criterio y perspectiva.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="wrap reveal">
+    <blockquote>Los retos que vienen son demasiado grandes <span class="dim">para afrontarlos</span> <span class="grad">solos.</span></blockquote>
+  </div>
+</section>
+
+<!-- LOS 40 -->
+<section class="forty" id="los40" style="padding-top:0">
+  <div class="wrap">
+    <div class="forty-grid">
+      <div class="forty-copy reveal">
+        <span class="tag">Los 40</span>
+        <div class="forty-big" aria-hidden="true"><span class="grad">40</span><small>under<br>40</small></div>
+        <h2>40 alumni.<br>Menos de 40 años.<br><span class="grad">Elegidos uno a uno.</span></h2>
+        <p>NEXT no es una lista de inscripción. Cada una de las 40 personas ha sido <strong>elegida personalmente</strong>: por su trayectoria, por su criterio y por lo que puede aportar al resto del grupo.</p>
+        <ul class="criteria">
+          <li><b>&lt;40</b><span>Una generación que ya está tomando decisiones.</span></li>
+          <li><b>40</b><span>Un grupo pequeño, para que todos se conozcan.</span></li>
+          <li><b>1:1</b><span>Cada invitación, pensada y personal.</span></li>
+        </ul>
+      </div>
+      <div class="seats-wrap reveal d1">
+        <div class="seats" id="seats" role="img" aria-label="40 plazas, todas asignadas"></div>
+        <div class="seats-foot"><span>40 / 40 plazas</span><span>Solo por invitación</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENCUENTROS -->
+<section class="light" id="encuentros">
+  <div class="wrap">
+    <div class="cal-head reveal">
+      <div>
+        <span class="tag">02 — Encuentros 2027</span>
+        <h2>Tres citas.<br>Un año.</h2>
+      </div>
+      <p>Cada encuentro gira en torno a un gran referente y a una pregunta clave para quienes van a dirigir en los próximos años. Los ponentes se anunciarán a lo largo del año.</p>
+    </div>
+    <div class="cal">
+      <div class="meet first reveal">
+        <div class="top"><span>Encuentro 01</span><span>2027</span></div>
+        <div class="month">Febrero</div>
+        <div class="speaker">
+          <div class="ph"><img src="ignacio-martin-san-vicente-26.jpg" alt="Ignacio Martín San Vicente" onerror="this.parentNode.textContent='IM'"></div>
+          <div>
+            <div class="nm">Ignacio Martín San Vicente</div>
+            <div class="rl">Expresidente y CEO de Gamesa</div>
+          </div>
+        </div>
+        <div class="sp"><span class="l">Ponente</span>
+        </div>
+      </div>
+      <div class="meet locked reveal d1">
+        <div class="top"><span>Encuentro 02</span><span>2027</span></div>
+        <div class="lock">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><rect x="12" y="28" width="40" height="28" rx="6"/><circle cx="32" cy="40" r="3.5" fill="currentColor"/><path d="M32 43.5V48"/></svg>
+        </div>
+        <div class="month">Mayo</div>
+        <div class="sp"><span class="l"><span class="redacted" aria-label="Ponente sin anunciar"></span></span><span class="pill lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>Bloqueado</span></div>
+      </div>
+      <div class="meet locked reveal d2">
+        <div class="top"><span>Encuentro 03</span><span>2027</span></div>
+        <div class="lock">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true"><path d="M20 28v-8a12 12 0 0 1 24 0v8"/><rect x="12" y="28" width="40" height="28" rx="6"/><circle cx="32" cy="40" r="3.5" fill="currentColor"/><path d="M32 43.5V48"/></svg>
+        </div>
+        <div class="month">Octubre</div>
+        <div class="sp"><span class="l"><span class="redacted" aria-label="Ponente sin anunciar"></span></span><span class="pill lk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>Bloqueado</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="como">
+  <div class="wrap">
+    <div class="pillars-head reveal">
+      <div>
+        <span class="tag">03 — Cómo</span>
+        <h2>Más que un ciclo de conferencias.</h2>
+      </div>
+      <p>Tres pilares que funcionan juntos: la inspiración abre la conversación, y la conversación construye comunidad.</p>
+    </div>
+    <div class="pillars">
+      <article class="pillar reveal">
+        <span class="n">[ 01 ]</span>
+        <h3>Inspiración.</h3>
+        <p>Tres veces al año, alguien excepcional que está afrontando de primera mano los grandes retos de nuestro tiempo: empresa, tecnología, geopolítica, innovación, sociedad.</p>
+        <div class="q">¿Qué podemos aprender de quien ya está ahí?</div>
+      </article>
+      <article class="pillar reveal d1">
+        <span class="n">[ 02 ]</span>
+        <h3>Conversación.</h3>
+        <p>Después de la ponencia, lo más importante: el diálogo entre vosotros. Contrastar ideas, compartir experiencias y poner sobre la mesa los retos reales de cada uno.</p>
+        <div class="q">Lo que escuchamos, aterrizado en lo que vivimos.</div>
+      </article>
+      <article class="pillar reveal d2">
+        <span class="n">[ 03 ]</span>
+        <h3>Comunidad.</h3>
+        <p>Personas que se conocen, se escriben, se ayudan y comparten oportunidades. Tres encuentros para construir una relación que dura todo el año.</p>
+        <div class="q">Lo que empieza en la sala continúa fuera.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="wrap">
+    <div class="wordmark" aria-hidden="true"><span class="kn">N</span>EXT</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>NEXT · TECNUN Alumni</span>
+    <span>Donostia – San Sebastián · Solo por invitación</span>
+  </div>
+</footer>
+
+<script>
+/* Kerning: las letras animadas van separadas; se recolocan en la posición exacta del NEXT original (capa .shine, texto continuo) */
+(function(){
+  var h=document.querySelector('.hero h1'); if(!h)return;
+  var ref=h.querySelector('.shine'), ls=h.querySelectorAll('.l');
+  function fit(){
+    var fs=parseFloat(getComputedStyle(h).fontSize), h0=h.getBoundingClientRect().left, xs=[];
+    var w=document.createTreeWalker(ref,NodeFilter.SHOW_TEXT), n, r=document.createRange();
+    while(n=w.nextNode()){for(var k=0;k<n.length;k++){r.setStart(n,k);r.setEnd(n,k+1);xs.push(r.getBoundingClientRect().left-h0)}}
+    for(var i=0;i<ls.length;i++)ls[i].style.marginLeft='';
+    for(i=0;i<ls.length&&i<xs.length;i++){
+      ls[i].style.marginLeft=((xs[i]-ls[i].offsetLeft)/fs)+'em'; /* cada letra ya hereda el ajuste de las anteriores */
+    }
+    h.style.setProperty('--w',ref.offsetWidth+'px');
+    for(i=0;i<ls.length;i++)ls[i].style.setProperty('--x',ls[i].offsetLeft+'px');
+  }
+  fit();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  window.addEventListener('resize',fit);
+})();
+</script>
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* 40 plazas que se van asignando una a una */
+  var seats=document.getElementById('seats');
+  if(seats){
+    var icon='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4.5"/><path d="M3.5 21a8.5 8.5 0 0 1 17 0z"/></svg>';
+    for(var s=1;s<=40;s++){var d=document.createElement('div');d.className='seat';d.innerHTML=icon+'<span>'+(s<10?'0':'')+s+'</span>';seats.appendChild(d)}
+    var all=seats.children, rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function fill(){
+      var order=[];for(var k=0;k<all.length;k++)order.push(k);
+      if(rm){order.forEach(function(k){all[k].classList.add('on')});return}
+      order.sort(function(){return Math.random()-.5});
+      order.forEach(function(k,i){setTimeout(function(){all[k].classList.add('on')},300+i*55)});
+    }
+    /* Hover: onda alrededor del asiento y foco que sigue al cursor */
+    var wrapS=seats.parentNode;
+    function cols(){return getComputedStyle(seats).gridTemplateColumns.split(' ').length}
+    function clearWave(){for(var k=0;k<all.length;k++)all[k].classList.remove('hot','n1','n2')}
+    seats.addEventListener('mouseover',function(e){
+      var t=e.target.closest('.seat');if(!t)return;
+      var idx=Array.prototype.indexOf.call(all,t),c=cols(),r0=Math.floor(idx/c),c0=idx%c;
+      clearWave();
+      for(var k=0;k<all.length;k++){
+        var dist=Math.max(Math.abs(Math.floor(k/c)-r0),Math.abs(k%c-c0));
+        if(dist===0)all[k].classList.add('hot');else if(dist===1)all[k].classList.add('n1');else if(dist===2)all[k].classList.add('n2');
+      }
+    });
+    seats.addEventListener('mouseleave',clearWave);
+    seats.addEventListener('click',function(e){
+      var t=e.target.closest('.seat');if(!t)return;
+      t.classList.remove('pop');void t.offsetWidth;t.classList.add('pop');
+    });
+    wrapS.addEventListener('mousemove',function(e){
+      var r=wrapS.getBoundingClientRect();
+      wrapS.style.setProperty('--mx',(e.clientX-r.left)+'px');wrapS.style.setProperty('--my',(e.clientY-r.top)+'px');
+    });
+
+    if('IntersectionObserver' in window){
+      var so=new IntersectionObserver(function(es){if(es[0].isIntersecting){fill();so.disconnect()}},{threshold:.35});
+      so.observe(seats);
+    } else fill();
+  }
+
+  var els=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+
+  /* Red de nodos que se conectan: la comunidad */
+  var c=document.getElementById('net'); if(!c||!c.getContext) return;
+  var ctx=c.getContext('2d'), dpr=Math.min(window.devicePixelRatio||1,2), W,H, pts=[], mouse={x:-9999,y:-9999};
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){
+    W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(90,Math.max(36,W*H/16000)));
+    pts=[];for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.6});
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var max=Math.min(180,W/6);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
+        if(d<max){ctx.strokeStyle='rgba(83,150,255,'+(1-d/max)*.28+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}
+      }
+      var mx=p.x-mouse.x,my=p.y-mouse.y,md=Math.sqrt(mx*mx+my*my);
+      if(md<220){ctx.strokeStyle='rgba(53,214,255,'+(1-md/220)*.5+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
+      ctx.fillStyle=md<220?'rgba(53,214,255,.95)':'rgba(180,205,255,.7)';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+    }
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',function(){size();if(reduce)draw()});
+  c.parentElement.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  c.parentElement.addEventListener('mouseleave',function(){mouse.x=mouse.y=-9999});
+  size();draw();
+})();
+</script>
+</body>
+</html>
